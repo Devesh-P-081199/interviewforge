@@ -20,8 +20,8 @@ const resumeSchema = new mongoose.Schema({
     summary: { type: String, default: '' },
     skills: [{
       name: String,
-      category: { type: String, enum: ['language', 'framework', 'database', 'tool', 'cloud', 'concept', 'other'] },
-      proficiency: { type: String, enum: ['beginner', 'intermediate', 'advanced', 'expert'] },
+      category: { type: String }, // Removed strict enum because Gemini can generate "backend", "frontend", etc.
+      proficiency: { type: String }, // Removed enum here as well for safety
     }],
     experience: [{
       role: String,
